@@ -97,3 +97,7 @@ For independent verification, create an isolated Python environment and run `pyt
 No private keys, credentials, or external release actions are part of this repository. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md).
 
 Licensed under the [MIT License](LICENSE). This project is not production-ready and makes no regulatory-certification claim.
+
+## Community testing
+
+Try the [independent reproduction challenge](docs/COMMUNITY_TESTING.md) and share reproducible results, including failures. Contributions and technical criticism are welcome.
