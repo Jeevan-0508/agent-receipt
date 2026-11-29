@@ -42,6 +42,29 @@ The MCP demo uses an in-process official MCP client/server transport and a simul
 
 For an independent package install, run `npm run test:packages`; it packs both local SDK tarballs, installs them in a temporary project, generates a receipt, and verifies it with the existing CLI. The matching TypeScript example is in [`examples/typescript-consumer/consumer.ts`](examples/typescript-consumer/consumer.ts). See the [MCP tutorial](docs/MCP_INTEGRATION_TUTORIAL.md), [FAQ](docs/FAQ.md), and [first-user testing guide](docs/FIRST_USER_TESTING.md).
 
+## Independent verification
+
+From a fresh clone and the repository root, the clean-room path uses the checked-in implementation and shared vectors; it does not require a hosted service, private keys, or real booking data. You need Node.js 20+ and Python 3.12+ (Python is only required for the independent verifier):
+
+```bash
+npm install
+npm test
+python -m venv .venv
+# macOS/Linux: . .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r python/requirements.txt
+python -m pytest -q python/tests
+```
+
+To compare the per-vector dispositions directly, run the JavaScript and Python commands below and compare each filename/status pair:
+
+```bash
+node --input-type=module -e "import fs from 'node:fs'; import { verifyPackage } from './packages/core/src/index.mjs'; for (const name of fs.readdirSync('test-vectors/v0.1').filter(n => n.endsWith('.json')).sort()) { const v = JSON.parse(fs.readFileSync('test-vectors/v0.1/' + name)); console.log(name + ': ' + verifyPackage(v.package, { trustedKeys: v.trustedKeys }).overall); }"
+python -c "import json,pathlib; from python.verify import verify_package; [print(p.name + ': ' + verify_package((v:=json.loads(p.read_text(encoding='utf-8')))['package'], v['trustedKeys'])['overall']) for p in sorted(pathlib.Path('test-vectors/v0.1').glob('*.json'))]"
+```
+
+The seven shared v0.1 vectors are in [`test-vectors/v0.1`](test-vectors/v0.1). Matching results demonstrate cross-language behavior for these fixtures only; they are not a security audit or proof that a real-world action occurred.
+
 ![AGENT//RECEIPT investigation workbench](docs/assets/workbench.png)
 
 See [`docs/PUBLIC_BETA_CHECKLIST.md`](docs/PUBLIC_BETA_CHECKLIST.md) for exact validation results, publication blockers, and release commands.
