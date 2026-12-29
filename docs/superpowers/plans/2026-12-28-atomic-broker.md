@@ -1,0 +1,4 @@
+# Phase 6B plan
+1. Add process-exit helper and failing Linux tests three checkpoints. Assert exact old/new bytes (never partial), consumed marker + retained lock + no replay/restored precondition, independent verifier INDETERMINATE, read-only reconciliation states and observer behavior.
+2. Add makeGuard.replaceTextAtomic with bounded original/temporary bytes and inode checks, file+directory fsync and atomic rename, trusted direct-call checkpoint callback. No model-facing checkpoint or arbitrary path. Integrate protected replacement only and recheck trust/time immediately before rename. Preserve old format/legacy workflow.
+3. Add read-only broker reconciliation operator CLI, no private text/logs, never repairs or signs. Validate tampering/missing/corruption fail closed. Full regressions and docs; separate release gates for create, platform/hardware durability and native host, external security review.

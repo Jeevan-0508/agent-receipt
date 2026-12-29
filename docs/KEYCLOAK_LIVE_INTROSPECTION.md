@@ -1,0 +1,36 @@
+# Explicit live RFC 7662 token status (Phase 6I)
+
+The default offline JWT verification remains a **limited local preview**: a signed unexpired token can outlive provider revocation or account disable. Phase 6H proved that honestly. Phase 6I adds explicit optional local online enforcement, actual official Keycloak response and outage tests. It does not claim production enterprise MFA, instant race-free global revocation or external IdP/KMS deployment.
+
+## Pinned local mode
+Use a fresh dedicated service scope/run. In the previously documented explicit private service config, set providerProfile to keycloak-at+jwt-v1, and add:
+```json
+"introspection": {
+  "endpoint": "https://127.0.0.1:9443/realms/synthetic-realm/protocol/openid-connect/token/introspect",
+  "caPath": "/absolute/private/idp-ca.crt",
+  "credentialsPath": "/absolute/private/introspection-client.json"
+}
+```
+The endpoint must equal the configured issuer plus exact Keycloak introspection path on pinned IPv4 loopback HTTPS, explicit port and realm. No discovery, redirects, externally supplied URL, arbitrary remote trust or fallback. Independently provision CA and a distinct authorized resource introspection confidential client; credentials file owner-only mode 0600, exact JSON:
+```json
+{"clientId":"approved-resource-client","clientSecret":"REPLACE_WITH_AUTHORIZED_SECRET"}
+```
+Example only; never use placeholder/default, production credentials or source repo for secrets. Do not mount credentials/CA or service state into an agent. Recipient resource client must be in token audience and be explicitly authorized to introspect; actual Keycloak proof uses a separate confidential resource client. Real external IdP deployment requires separate approved network/cert/identity policy; current prototype is loopback-only.
+
+Every authorized authenticated API request first verifies local JWT signature/algorithm/kid/type/issuer/audience/tenant/sub/client/scope/expiry and exact role; after strict body parsing it verifies again and performs pinned TLS1.3 POST introspection (no tokens in URLs/logs, no redirects, 16 KiB response bound, 3 second total timeout, no cache/retry). Actual Keycloak response contains active plus iss/aud/sub/client_id/azp/scope/tenant/jti/iat/exp/typ matching verified JWT exactly. Inactive/missing/mismatched binding denies 401; IdP unavailable, invalid response or TLS/credential issue denies 503 without mutation. Trust/credential drift including unsafe secret file permissions latches denial. Consequential approve/apply/revoke/observe additionally revalidate live status immediately before action after durable attempt record; failure there conservatively returns reconcile_required and leaves attempt for quarantine, not automatic retry. Service attribution scope binds online policy endpoint/CA/resource identity. Controlled rotation requires quiesce/reprovision, not automatic acceptance. Rechecking minimizes revocation window but does not establish race-free instantaneous status during subsequent mutation or host compromise. No guarantee against malicious same-UID host or forged issuer introspection.
+
+## Actual independent Keycloak evidence
+Using official SHA-verified Keycloak 26.8.4 as documented in [actual IdP proof](KEYCLOAK_INTEGRATION_PROOF.md), actual HTTPS pilot and real resource-client introspection:
+- Verified all above claim bindings from genuine provider response, no raw token/key emitted.
+- Exact approved synthetic action pending; real provider revoke HTTP200, active=true→false; previously valid agent bearer denied 401 before target write in online mode, unlike offline mode. Actual IdP client disabled, further minting denied, resource introspection inactive and old bearer denied 401 before target write. Re-enable, fresh active agent token applies and separate observer and signed audit snapshot VERIFIED.
+- Actual 5s expiry rejection (prior proof), actual ES256 key rotation, old service refuses new key, quiesce and fresh scope with manually pinned new public JWK: reject still-live old token and accept new. No auto-refresh.
+- Actual Keycloak shutdown with approved fresh synthetic action pending, online request HTTP503 idp_unavailable, exact old bytes unchanged and no offline fallback.
+- Actual authorization-code flow with S256 PKCE for distinct synthetic principal confidential client: exact registered redirect, state and nonce validated, synthetic login form posted only to expected local issuer path, wrong code verifier rejected by actual IdP invalid_grant. New genuine access token has exact scope string "openid pilot:approve" and correct alternate client/subject; ID token signature, issuer, audience and nonce checked separately by the proof harness, never accepted as authorization. Fresh online pilot config pins this exact scope and client: direct grant and ID token denied; PKCE-issued access token principal exact preview/challenge/approval, active agent apply, separate observer, signed snapshot VERIFIED. This is automated synthetic authentication, not real human login, MFA, SSO or proof of comprehension/step-up claim.
+- Actual opt-in comprehensive provider proof 1/1 completed (~40s). Synthetic realm and credentials removed on completion.
+
+Fail-closed unit tests cover inactive, mismatched claim, unrelated URL, no redirect, oversized response, 3s actual timeout, insecure/private permission drift (latched). Independent reviewer findings addressed: anonymous liveness/invalid bearer uses separate bounded quota, regular agent/observer authenticated capacity separate from reserved principal/audit group; not a hostile same-host DoS guarantee. Strict signed snapshot reduction now rejects contradictory FAILED dimension and overall INDETERMINATE/VERIFIED, and service rejects reused role key as attribution signer plus overpermissive protected role private files on Linux (portable ordinary Windows path unchanged).
+
+## Remaining enterprise gates
+Real authorized company IdP, native whole model host confinement, independently managed KMS/HSM, actual authenticated human MFA/step-up policy, production TLS/revocation lifecycle, secure upstream admission/OS identities, power-loss/off-host ledger guarantees, independent security audit and consenting real users. The local online introspection gate is substantially stronger than offline JWT, but neither a production IdP nor actual enterprise deployment has been tested. See external independent pilot handoff.
+
+Online mode and optional principal assurance require HTTPS; no HTTP-dev fallback. Live principal review challenges now bind a signed domain-specific digest of the exact authenticated bearer (which includes provider token and auth_time claims) to the review. Different token from same principal cannot approve that challenge. Raw token/jti not stored; exact token refresh/expiry means request a fresh proposal and review, not reuse. Historical online event scope changed: quiesce existing preview runs and preserve signed historical snapshots; do not silently migrate active grants or claim new session binding on prior events. Offline synthetic mode remains subject-bound only. The two regressions were reproduced with synthetic independently signed JWTs and genuine pinned TLS introspection transport, then passed after fix; actual Keycloak two-PKCE-session proof added separately for revalidation.

@@ -1,3 +1,5 @@
+> Historical baseline document; for current beta.5 validation and release boundaries see [BETA5_VALIDATION.md](BETA5_VALIDATION.md). Do not interpret past CI or limitations as new proof.
+
 # AGENT//RECEIPT 0.1.0-beta.2 — draft release notes
 
 This document is a draft for review. No tag or package publication is created by this change.

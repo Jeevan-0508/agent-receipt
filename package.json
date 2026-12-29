@@ -13,6 +13,9 @@
     "verify": "node cli/receipt.mjs verify",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "node tests/e2e/web.e2e.mjs",
+    "test:audit:e2e": "node tests/e2e/audit.e2e.mjs",
+    "audit:summary": "node cli/audit-summary.mjs",
+    "audit:sample": "node scripts/generate-audit-sample.mjs",
     "test:all": "npm run test && npm run test:e2e",
     "lint": "node scripts/lint.mjs",
     "secret-scan": "node scripts/secret-scan.mjs",
@@ -23,7 +26,14 @@
     "mcp:demo": "node scripts/mcp-demo.mjs",
     "vectors": "node scripts/generate-vectors.mjs",
     "build": "npm run build --workspace apps/web",
-    "web:dev": "npm --workspace apps/web run dev"
+    "web:dev": "npm --workspace apps/web run dev",
+    "mcp:verify": "node packages/integrations/mcp/src/stdio-verifier.mjs",
+    "coding:preview": "node cli/coding-preview.mjs",
+    "mcp:coding-preview": "node packages/integrations/coding/src/stdio-writer.mjs",
+    "text:preview": "node cli/text-preview.mjs",
+    "mcp:text-preview": "node packages/integrations/text/src/stdio-text-writer.mjs",
+    "mcp:protected-text-preview": "node scripts/protected-text-host.mjs",
+    "mcp:protected-broker-preview": "node packages/integrations/text/src/stdio-broker.mjs"
   },
   "devDependencies": {
     "playwright": "^1.64.1"
@@ -31,6 +41,12 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "canonicalize": "^5.1.0",
+    "jose": "6.2.13",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@hono/node-server": "2.1.6",
+    "hono": "4.13.26",
+    "cross-spawn": "7.1.1"
   }
 }

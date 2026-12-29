@@ -1,0 +1,17 @@
+{
+  "root": "/var/lib/agent-receipt/run",
+  "operatorKeyDir": "/var/lib/agent-receipt/vault",
+  "identityDir": "/var/lib/agent-receipt/identity",
+  "auditAnchorPath": "/var/lib/agent-receipt/anchor/public.json",
+  "issuer": "https://replace-with-approved-issuer.invalid",
+  "audience": "replace-with-approved-audience",
+  "tenant": "replace-with-approved-tenant",
+  "subjects": {"principal":"replace-principal","observer":"replace-observer","agent":"replace-agent","audit":"replace-audit"},
+  "clients": {"principal":"replace-principal-client","observer":"replace-observer-client","agent":"replace-agent-client","audit":"replace-audit-client"},
+  "scopes": {"principal":"pilot:approve","observer":"pilot:observe","agent":"pilot:action","audit":"pilot:audit"},
+  "jwks": {"keys":[{"kty":"EC","crv":"P-256","kid":"replace-approved-key-id","alg":"ES256","use":"sig","x":"REPLACE_PUBLIC_COORDINATE","y":"REPLACE_PUBLIC_COORDINATE"}]},
+  "port": 8443,
+  "transport": "https",
+  "tlsCertPath": "/etc/agent-receipt/tls/server.crt",
+  "tlsKeyPath": "/etc/agent-receipt/tls/server.key"
+}

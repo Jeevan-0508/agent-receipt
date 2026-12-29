@@ -1,0 +1,29 @@
+{
+  "name": "agent-receipt-local",
+  "plugins": [
+    {
+      "name": "agent-receipt",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agent-receipt"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "agent-receipt-action",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agent-receipt-action"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
