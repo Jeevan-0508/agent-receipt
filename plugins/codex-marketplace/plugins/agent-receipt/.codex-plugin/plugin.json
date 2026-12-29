@@ -1,0 +1,21 @@
+{
+  "name": "agent-receipt",
+  "version": "0.1.0-beta.5",
+  "description": "Read-only independent verification of explicitly selected signed Agent Receipt evidence.",
+  "author": {
+    "name": "Jeevan Siddhabhaktula"
+  },
+  "repository": "https://github.com/Jeevan-0508/Agent-Receipt",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Agent Receipt \u00b7 Verify",
+    "shortDescription": "Read-only independent verification of explicitly selected signed Agent Receipt evidence.",
+    "developerName": "Jeevan Siddhabhaktula",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ]
+  }
+}

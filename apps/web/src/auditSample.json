@@ -1,0 +1,176 @@
+{
+  "schema": "agent-receipt.audit-summary.v1",
+  "source": "agent-receipt-local-node-v1",
+  "mode": "synthetic-sample",
+  "generatedAt": "2026-12-28T17:53:25.766Z",
+  "trustRef": "ee8e09970159e20fbd7f02ce830cf404194eed211a0ed677732711a048e5ee19",
+  "rows": [
+    {
+      "profile": "booking-demo",
+      "packageRef": "4021de0c1e63e264fc77a3cca0446bbe2bc33dd271940f4e6f9c3c5b1224f4dc",
+      "fingerprint": "d147975d197df5100797a998e51f6df4d196bac1b2ec4826cee0099d29e65edf",
+      "statuses": {
+        "overall": "VERIFIED",
+        "integrity": "VERIFIED",
+        "signatures": "VERIFIED",
+        "authorization": "VERIFIED",
+        "outcome": "VERIFIED",
+        "completeness": "VERIFIED"
+      },
+      "ledger": "NOT_CHECKED",
+      "findingCounts": {
+        "amount-within-limit": 1,
+        "approval-bound": 1,
+        "authority-active": 1,
+        "endpoint-allowed": 1,
+        "resource-match": 1,
+        "signature-valid": 3,
+        "within-validity-window": 1
+      },
+      "error": null
+    },
+    {
+      "profile": "booking-demo",
+      "packageRef": "4021de0c1e63e264fc77a3cca0446bbe2bc33dd271940f4e6f9c3c5b1224f4dc",
+      "fingerprint": "199c44cc794b3044ffc81017dfbae45523dc146ce2ad62575b2e0bb498a074ec",
+      "statuses": {
+        "overall": "FAILED",
+        "integrity": "FAILED",
+        "signatures": "FAILED",
+        "authorization": "FAILED",
+        "outcome": "FAILED",
+        "completeness": "VERIFIED"
+      },
+      "ledger": "NOT_CHECKED",
+      "findingCounts": {
+        "amount-within-limit": 1,
+        "approval-binding-failed": 1,
+        "authority-active": 1,
+        "endpoint-allowed": 1,
+        "resource-match": 1,
+        "signature-invalid": 1,
+        "signature-valid": 2,
+        "within-validity-window": 1
+      },
+      "error": null
+    },
+    {
+      "profile": "booking-demo",
+      "packageRef": "4021de0c1e63e264fc77a3cca0446bbe2bc33dd271940f4e6f9c3c5b1224f4dc",
+      "fingerprint": "522955ec3ef18d1098628d72c5d3f1d99de88e599b08ab3b2a0a9587002452dd",
+      "statuses": {
+        "overall": "INDETERMINATE",
+        "integrity": "VERIFIED",
+        "signatures": "VERIFIED",
+        "authorization": "VERIFIED",
+        "outcome": "INDETERMINATE",
+        "completeness": "INDETERMINATE"
+      },
+      "ledger": "NOT_CHECKED",
+      "findingCounts": {
+        "amount-within-limit": 1,
+        "approval-bound": 1,
+        "authority-active": 1,
+        "endpoint-allowed": 1,
+        "resource-match": 1,
+        "signature-valid": 2,
+        "within-validity-window": 1
+      },
+      "error": null
+    },
+    {
+      "profile": "coding-preview",
+      "packageRef": "d2b54ecbc8bcf312a29e053cb2573937de4c74b6ea40b4150700ca1e9afae78c",
+      "fingerprint": "baf57c3f3b7bce7341515154f59234c97532bee15405f2e2975460154fcc54b1",
+      "statuses": {
+        "overall": "VERIFIED",
+        "integrity": "VERIFIED",
+        "signatures": "VERIFIED",
+        "authorization": "VERIFIED",
+        "outcome": "VERIFIED",
+        "completeness": "VERIFIED"
+      },
+      "ledger": "NOT_CHECKED",
+      "findingCounts": {
+        "coding-evidence-bound": 1
+      },
+      "error": null
+    },
+    {
+      "profile": "text-workspace",
+      "packageRef": "056088e770d30bb529ec71caf0cd50c960dbfc381c204baeb93c839b0c6e635f",
+      "fingerprint": "05035c0eece95b2bd4c4307afb93a7a7d1e9f2e41b4cd34965f51ebdb6f6b918",
+      "statuses": {
+        "overall": "INDETERMINATE",
+        "integrity": "VERIFIED",
+        "signatures": "VERIFIED",
+        "authorization": "VERIFIED",
+        "outcome": "INDETERMINATE",
+        "completeness": "INDETERMINATE"
+      },
+      "ledger": "NOT_CHECKED",
+      "findingCounts": {
+        "text-observer-missing": 1
+      },
+      "error": null
+    },
+    {
+      "profile": "text-workspace",
+      "packageRef": "056088e770d30bb529ec71caf0cd50c960dbfc381c204baeb93c839b0c6e635f",
+      "fingerprint": "c8888290d8b660ea227b91fc7bb5c19c5d84e7abebf7b9235feb22ff18aaeadb",
+      "statuses": {
+        "overall": "VERIFIED",
+        "integrity": "VERIFIED",
+        "signatures": "VERIFIED",
+        "authorization": "VERIFIED",
+        "outcome": "VERIFIED",
+        "completeness": "VERIFIED"
+      },
+      "ledger": "NOT_CHECKED",
+      "findingCounts": {
+        "text-evidence-bound": 1
+      },
+      "error": null
+    },
+    {
+      "profile": "unsupported",
+      "packageRef": null,
+      "fingerprint": null,
+      "statuses": {
+        "overall": "NOT_CHECKED",
+        "integrity": "NOT_CHECKED",
+        "signatures": "NOT_CHECKED",
+        "authorization": "NOT_CHECKED",
+        "outcome": "NOT_CHECKED",
+        "completeness": "NOT_CHECKED"
+      },
+      "ledger": "NOT_CHECKED",
+      "findingCounts": {},
+      "error": "invalid_json"
+    },
+    {
+      "profile": "booking-demo",
+      "packageRef": "4021de0c1e63e264fc77a3cca0446bbe2bc33dd271940f4e6f9c3c5b1224f4dc",
+      "fingerprint": "d147975d197df5100797a998e51f6df4d196bac1b2ec4826cee0099d29e65edf",
+      "statuses": {
+        "overall": "VERIFIED",
+        "integrity": "VERIFIED",
+        "signatures": "VERIFIED",
+        "authorization": "VERIFIED",
+        "outcome": "VERIFIED",
+        "completeness": "VERIFIED"
+      },
+      "ledger": "NOT_CHECKED",
+      "findingCounts": {
+        "amount-within-limit": 1,
+        "approval-bound": 1,
+        "authority-active": 1,
+        "endpoint-allowed": 1,
+        "resource-match": 1,
+        "signature-valid": 3,
+        "within-validity-window": 1
+      },
+      "error": null
+    }
+  ]
+}

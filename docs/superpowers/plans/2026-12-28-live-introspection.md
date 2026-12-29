@@ -1,0 +1,4 @@
+# Phase 6I plan
+1. Inspect actual RFC7662 response fields against previously signed access token without logging raw values. Add red strict HTTPS endpoint/config/credential/response tests. Implement bounded pinned CA and resource identity, no redirect, exact claim binding, inactive/unavailable failure; local JWT verified first.
+2. Integrate explicit optional mode, separate attribution scope, per authenticated request and before consequential mutation recheck. Keep strict default/offline mode unchanged. Red tests actual TLS fake responder mismatch/inactive/timeout/outage and no target mutation.
+3. Actual Keycloak integration proof: active→revoked false, client disabled, service fail closed, real temporary outage, controlled prior rotation proof distinct. Optional actual auth-code PKCE synthetic flow if feasible. Document real results, run full source tests, archive. No production service/credentials/push.

@@ -36,7 +36,7 @@ function App() {
       <div className="brand"><div className="brand-mark">A<span>//</span>R</div><div><strong>AGENT//RECEIPT</strong><small>Evidence workbench</small></div></div>
       <div className="workspace-label">WORKSPACE</div>
       <div className="workspace"><span className="workspace-dot" />Travel booking demo <span className="chevron">⌄</span></div>
-      <nav>{nav.map(([id, label, icon]) => <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}><Icon>{icon}</Icon>{label}{id === 'findings' && result.overall !== 'VERIFIED' && <b className="nav-badge">{result.authorization.findings.filter((f) => f.status === 'FAILED').length}</b>}</button>)}</nav>
+      <nav><a href="./audit.html" style={{padding:"10px 11px",fontSize:"11px",color:"inherit"}}>Offline receipt audit ↗</a>{nav.map(([id, label, icon]) => <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}><Icon>{icon}</Icon>{label}{id === 'findings' && result.overall !== 'VERIFIED' && <b className="nav-badge">{result.authorization.findings.filter((f) => f.status === 'FAILED').length}</b>}</button>)}</nav>
       <div className="sidebar-footer"><div className="source-note"><span className="live-dot" />Local verifier connected</div><button className="settings"><Icon>⚙</Icon>Verifier settings</button><div className="profile"><div className="avatar">MC</div><div><strong>Maya Chen</strong><small>Principal · owner</small></div><span>•••</span></div></div>
     </aside>
     <main>

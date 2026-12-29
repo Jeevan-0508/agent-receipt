@@ -1,3 +1,5 @@
+> Historical baseline document; for current beta.5 validation and release boundaries see [BETA5_VALIDATION.md](BETA5_VALIDATION.md). Do not interpret past CI or limitations as new proof.
+
 # Final release assessment
 
 Assessment target: merged Phase 5B–6 public beta preparation. GitHub Actions run [40228340149](https://github.com/Jeevan-0508/agent-receipt/actions/runs/40228340149) completed successfully on final merge commit `382575b`.

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-receipt.local/schemas/v0.1/audit-summary.schema.json",
+  "title": "Agent Receipt redacted audit summary (unsigned)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source",
+    "mode",
+    "generatedAt",
+    "trustRef",
+    "rows"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agent-receipt.audit-summary.v1"
+    },
+    "source": {
+      "const": "agent-receipt-local-node-v1"
+    },
+    "mode": {
+      "enum": [
+        "operator-import",
+        "synthetic-sample"
+      ]
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trustRef": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile",
+          "packageRef",
+          "fingerprint",
+          "statuses",
+          "ledger",
+          "findingCounts",
+          "error"
+        ],
+        "properties": {
+          "profile": {
+            "enum": [
+              "booking-demo",
+              "coding-preview",
+              "text-workspace",
+              "unsupported"
+            ]
+          },
+          "packageRef": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fingerprint": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "statuses": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "overall",
+              "integrity",
+              "signatures",
+              "authorization",
+              "outcome",
+              "completeness"
+            ],
+            "properties": {
+              "overall": {
+                "enum": [
+                  "VERIFIED",
+                  "FAILED",
+                  "INDETERMINATE",
+                  "NOT_CHECKED"
+                ]
+              },
+              "integrity": {
+                "enum": [
+                  "VERIFIED",
+                  "FAILED",
+                  "INDETERMINATE",
+                  "NOT_CHECKED"
+                ]
+              },
+              "signatures": {
+                "enum": [
+                  "VERIFIED",
+                  "FAILED",
+                  "INDETERMINATE",
+                  "NOT_CHECKED"
+                ]
+              },
+              "authorization": {
+                "enum": [
+                  "VERIFIED",
+                  "FAILED",
+                  "INDETERMINATE",
+                  "NOT_CHECKED"
+                ]
+              },
+              "outcome": {
+                "enum": [
+                  "VERIFIED",
+                  "FAILED",
+                  "INDETERMINATE",
+                  "NOT_CHECKED"
+                ]
+              },
+              "completeness": {
+                "enum": [
+                  "VERIFIED",
+                  "FAILED",
+                  "INDETERMINATE",
+                  "NOT_CHECKED"
+                ]
+              }
+            }
+          },
+          "ledger": {
+            "const": "NOT_CHECKED"
+          },
+          "findingCounts": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "action-type-mismatch",
+                "algorithm-rejected",
+                "amount-limit-exceeded",
+                "amount-within-limit",
+                "approval-binding-failed",
+                "approval-bound",
+                "approval-missing",
+                "authority-active",
+                "authority-revoked",
+                "authorization-signature-invalid",
+                "authorization-signer-mismatch",
+                "coding-approval-invalid",
+                "coding-approval-scope-invalid",
+                "coding-evidence-bound",
+                "coding-execution-failed",
+                "coding-execution-missing",
+                "coding-execution-not-authorized",
+                "coding-execution-output-invalid",
+                "coding-observation-mismatch",
+                "coding-observer-missing",
+                "coding-package-invalid",
+                "coding-record-invalid",
+                "currency-mismatch",
+                "delegation-not-allowed",
+                "delegation-signature-invalid",
+                "delegation-too-deep",
+                "delegation-widens-scope",
+                "delegation-within-scope",
+                "digest-mismatch",
+                "duplicate-event-id",
+                "endpoint-allowed",
+                "endpoint-not-allowed",
+                "execution-missing",
+                "execution-signer-mismatch",
+                "invalid-amount",
+                "malformed-authorization",
+                "malformed-constraints",
+                "malformed-package",
+                "malformed-record",
+                "outside-validity-window",
+                "resource-match",
+                "resource-mismatch",
+                "revocation-unknown",
+                "signature-invalid",
+                "signature-valid",
+                "text-approval-invalid",
+                "text-approval-scope-invalid",
+                "text-evidence-bound",
+                "text-execution-failed",
+                "text-execution-missing",
+                "text-execution-not-authorized",
+                "text-execution-output-invalid",
+                "text-observation-mismatch",
+                "text-observer-missing",
+                "text-package-invalid",
+                "text-record-invalid",
+                "untrusted-signer",
+                "within-validity-window"
+              ]
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "maxProperties": 64
+          },
+          "error": {
+            "enum": [
+              null,
+              "invalid_filename",
+              "file_unavailable",
+              "package_too_large",
+              "invalid_json",
+              "unsupported_profile"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

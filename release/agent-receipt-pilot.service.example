@@ -1,0 +1,36 @@
+# Reference only; do not install without authorized dedicated identity and external review.
+[Unit]
+Description=Agent Receipt local pilot (non-production)
+After=network.target
+
+[Service]
+Type=simple
+User=agent-receipt
+Group=agent-receipt
+WorkingDirectory=/opt/agent-receipt
+ExecStart=/usr/bin/node /opt/agent-receipt/cli/pilot-service.mjs serve --config /etc/agent-receipt/pilot.json
+Restart=no
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/opt/agent-receipt /etc/agent-receipt
+ReadWritePaths=/var/lib/agent-receipt
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+AmbientCapabilities=
+TasksMax=64
+MemoryMax=512M
+LimitNOFILE=128
+
+[Install]
+WantedBy=multi-user.target

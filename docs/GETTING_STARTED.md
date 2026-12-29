@@ -1,11 +1,13 @@
-# Getting started
+# Original booking / SDK getting started
 
-Requirements: Node.js 20 or newer. Python 3.12 or newer is needed only for the independent verifier tests.
+> This guide describes the original simulated booking and SDK flow. For beta.5 local verifier, action bridge, authenticated pilot and Codex plugin use the [current end-to-end quickstart](BETA5_QUICKSTART.md).
+
+Requirements: Node.js 22–24. Python 3.12 or newer is needed only for the independent verifier tests.
 
 ## Windows PowerShell
 
 ```powershell
-git clone https://github.com/Jeevan-0508/agent-receipt.git
+git clone --branch release/beta5-codex-preview https://github.com/Jeevan-0508/agent-receipt.git
 Set-Location agent-receipt
 npm ci
 npm run mcp:demo
@@ -16,7 +18,7 @@ npm run test:packages
 ## macOS or Linux
 
 ```bash
-git clone https://github.com/Jeevan-0508/agent-receipt.git
+git clone --branch release/beta5-codex-preview https://github.com/Jeevan-0508/agent-receipt.git
 cd agent-receipt
 npm ci
 npm run mcp:demo
@@ -40,4 +42,4 @@ The clean-room CI test repeats this from a temporary project outside the monorep
 
 ## Trust and data boundaries
 
-The exported `trusted-keys.json` is an out-of-band trust configuration for the demonstration. In a real deployment, provision principal, agent, and provider public keys through an independently controlled channel; never trust the package's `keyHints` automatically. The principal signs the authorization, the agent signs observed execution, and the provider signs the outcome acknowledgement. Packages contain exact action parameters as plaintext JSON and are not encrypted or redacted. This beta is unsuitable for production enforcement because it lacks durable key custody, online revocation, stateful replay prevention, remote MCP/OAuth validation, and coverage for actions that bypass the instrumented boundary.
+The exported `trusted-keys.json` is an out-of-band trust configuration for the demonstration. In a real deployment, provision principal, agent, and provider public keys through an independently controlled channel; never trust the package's `keyHints` automatically. The principal signs the authorization, the agent signs observed execution, and the provider signs the outcome acknowledgement. Packages contain exact action parameters as plaintext JSON and are not encrypted or redacted. The original booking demo is unsuitable for production enforcement. Beta.5 adds scoped replay protection, local online token introspection, constrained software key custody and authenticated TLS pilot features, but these do not cover actions bypassing the boundary or establish production readiness. See [current validation and limitations](BETA5_VALIDATION.md).

@@ -1,3 +1,5 @@
+> Historical baseline document; for current beta.5 validation and release boundaries see [BETA5_VALIDATION.md](BETA5_VALIDATION.md). Do not interpret past CI or limitations as new proof.
+
 # Release readiness
 
 Assessment date: 25 October 2026.
